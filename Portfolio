@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teddy Munyeti - Fashion Design Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --khaki: #c8b89a;
+    --lavender: #c9a8c7;
+    --dark: #1a1a18;
+    --off-white: #f7f4ef;
+    --mid: #6b6660;
+    --accent: #8a6f5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--off-white);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px;
+  }
+  nav .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; letter-spacing: 0.04em;
+  }
+  nav .nav-links { display: flex; gap: 28px; }
+  nav .nav-links a {
+    text-decoration: none; color: var(--mid); font-size: 13px;
+    font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav .nav-links a:hover { color: var(--dark); }
+
+  /* SECTIONS */
+  section { padding: 100px 40px 60px; max-width: 900px; margin: 0 auto; }
+  section:first-of-type { padding-top: 140px; }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+    padding-bottom: 12px;
+  }
+  h3 {
+    font-size: 14px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 6px;
+  }
+
+  /* HERO */
+  .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; font-style: italic;
+    color: var(--mid); margin-top: 16px;
+  }
+  .hero-contact {
+    margin-top: 40px; display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 13px; color: var(--mid);
+  }
+  .hero-contact a { color: var(--mid); text-decoration: none; }
+  .hero-contact a:hover { color: var(--dark); }
+  .color-bar {
+    margin-top: 48px;
+    display: flex; gap: 0;
+    height: 4px; width: 220px;
+  }
+  .color-bar span { flex: 1; }
+  .color-bar .c1 { background: var(--khaki); }
+  .color-bar .c2 { background: var(--lavender); }
+  .color-bar .c3 { background: #d4574a; }
+
+  /* CV GRID */
+  .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cv-block { margin-bottom: 28px; }
+  .cv-block p { font-size: 14px; color: var(--mid); }
+  .cv-block .item-title { font-weight: 500; font-size: 15px; color: var(--dark); }
+  .cv-block .date { font-size: 12px; color: var(--lavender); font-weight: 500; letter-spacing: 0.04em; margin-bottom: 4px; }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .tag {
+    font-size: 12px; padding: 4px 12px;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 20px;
+    color: var(--mid);
+    letter-spacing: 0.04em;
+  }
+
+  /* COVER LETTER */
+  .letter-box {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.09);
+    border-radius: 4px;
+    padding: 56px 64px;
+    max-width: 720px;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+  .letter-box .date-line { color: var(--mid); font-size: 13px; margin-bottom: 32px; }
+  .letter-box p { margin-bottom: 18px; }
+  .letter-box .sign { margin-top: 32px; }
+  .letter-box .sign-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-style: italic; font-weight: 400;
+    color: var(--dark); margin-top: 8px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; font-style: italic;
+    color: var(--mid); margin-bottom: 48px; max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .project-block { margin-bottom: 72px; }
+  .project-block .project-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--mid); margin-bottom: 12px;
+  }
+  .project-block .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 300; margin-bottom: 12px;
+  }
+  .project-block .project-desc { font-size: 14px; color: var(--mid); max-width: 520px; margin-bottom: 20px; }
+
+  .image-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .image-grid.two { grid-template-columns: 1fr 1fr; }
+  .image-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .image-grid.one { grid-template-columns: 1fr; max-width: 480px; }
+
+  .image-grid img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    border-radius: 2px;
+    display: block;
+  }
+  .image-grid img.landscape { aspect-ratio: 4/3; }
+
+  .img-caption { font-size: 12px; color: var(--mid); margin-top: 6px; letter-spacing: 0.03em; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 20px 0; }
+
+  /* PRINT BTN */
+  .print-bar {
+    position: fixed; bottom: 24px; right: 24px;
+    display: flex; gap: 10px; flex-direction: column; align-items: flex-end;
+    z-index: 200;
+  }
+  .btn {
+    background: var(--dark); color: var(--off-white);
+    border: none; cursor: pointer;
+    padding: 10px 20px; font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--accent); }
+  .btn.outline {
+    background: transparent; color: var(--dark);
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  .btn.outline:hover { background: var(--dark); color: var(--off-white); }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    nav .nav-links { gap: 16px; }
+    section { padding: 100px 20px 48px; }
+    .cv-grid { grid-template-columns: 1fr; }
+    .letter-box { padding: 32px 24px; }
+    .image-grid.two, .image-grid.three { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    nav, .print-bar { display: none; }
+    section { padding: 40px 20px; }
+    body { font-size: 13px; }
+    .letter-box { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Teddy Munyeti</div>
+  <div class="nav-links">
+    <a href="#cv">CV</a>
+    <a href="#cover">Cover Letter</a>
+    <a href="#portfolio">Portfolio</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="color-bar"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+  <h1 style="margin-top: 28px;">Teddy<br>Munyeti</h1>
+  <p class="hero-sub">Fashion Design Student - University of Nairobi</p>
+  <div class="hero-contact">
+    <span>📍 Nairobi, Kenya</span>
+    <a href="tel:+254115418415">+254 115 418 415</a>
+    <a href="mailto:tkavoi6@gmail.com">tkavoi6@gmail.com</a>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <h2>Curriculum Vitae</h2>
+  <div class="cv-grid">
+    <div>
+      <h3>Education</h3>
+      <div class="cv-block">
+        <div class="date">2022 - Present</div>
+        <div class="item-title">Bachelor of Arts in Fashion Design</div>
+        <p>University of Nairobi<br>3rd Year - Seeking Industrial Attachment</p>
+      </div>
+      <div class="cv-block">
+        <div class="date">2018 - 2022</div>
+        <div class="item-title">Kenya Certificate of Secondary Education (KCSE)</div>
+        <p>Masinga Boys High School<br>Head Prefect - School Leadership Team</p>
+      </div>
+      <div class="cv-block">
+        <div class="date">- 2017</div>
+        <div class="item-title">Kenya Certificate of Primary Education (KCPE)</div>
+        <p>Moi Primary School<br>Prefect - Student Leadership</p>
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">Freelance & Alterations Experience</h3>
+      <div class="cv-block">
+        <div class="date">2023 - Present</div>
+        <div class="item-title">Independent Garment Alterations</div>
+        <p>Nairobi, Kenya</p>
+        <p style="margin-top:6px;">Took on client alterations projects on a freelance basis alongside studies:</p>
+        <ul style="margin-top:8px; padding-left:18px; font-size:14px; color:var(--mid); line-height:2;">
+          <li>Resized and reconstructed an oversized t-shirt to a tailored fit - adjusted side seams, shoulder width, and hem for a clean finish</li>
+          <li>Repaired and redesigned a trouser with failed side seams - re-stitched seams, added a structured waistband and elastic waistband insert, restoring wearability with an upgraded finish</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">Leadership & Activities</h3>
+      <div class="cv-block">
+        <div class="date">2018 - 2022</div>
+        <div class="item-title">Head Prefect</div>
+        <p>Masinga Boys High School - Responsible for student welfare, discipline coordination, and liaising between students and school administration.</p>
+      </div>
+      <div class="cv-block">
+        <div class="date">2022 - Present</div>
+        <div class="item-title">Active Student - University of Nairobi</div>
+        <p>Engaged in campus activities, peer collaboration on fashion projects, and independent design exploration outside coursework.</p>
+      </div>
+      <div class="cv-block">
+        <div class="date"> August 2026</div>
+        <div class="item-title">On attachment at Thika Cloth Mills</div>
+        <p>Learnt how fabric is processed from Cotton and POlyester and how garments are manufactured.</p>
+
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">Interests & Hobbies</h3>
+      <div class="cv-block">
+        <div class="skill-tags">
+          <span class="tag">Fashion Blogging</span>
+          <span class="tag">Mood Boarding</span>
+          <span class="tag">Thrifting & Upcycling</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Styling</span>
+          <span class="tag">Drawing & Illustration</span>
+          <span class="tag">Music</span>
+          <span class="tag">Skating</span>
+          <span class="tag">Swimming</span>
+          <span class="tag">Cycling</span>
+          <span class="tag">Exploring</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Skills</h3>
+      <div class="cv-block">
+        <div class="item-title" style="margin-bottom:8px;">Technical - Garment</div>
+        <div class="skill-tags">
+          <span class="tag">Pattern Drafting</span>
+          <span class="tag">Garment Construction</span>
+          <span class="tag">Draping</span>
+          <span class="tag">Flat Pattern Making</span>
+          <span class="tag">Toile Making</span>
+          <span class="tag">Hand Sewing</span>
+          <span class="tag">Machine Sewing</span>
+          <span class="tag">Garment Alteration</span>
+          <span class="tag">Waistband Construction</span>
+          <span class="tag">Seam Finishing</span>
+        </div>
+      </div>
+      <div class="cv-block">
+        <div class="item-title" style="margin-bottom:8px;">Design</div>
+        <div class="skill-tags">
+          <span class="tag">Fashion Illustration</span>
+          <span class="tag">Mood Boarding</span>
+          <span class="tag">Concept Development</span>
+          <span class="tag">Colour Theory</span>
+          <span class="tag">Fabric Selection</span>
+          <span class="tag">Styling</span>
+        </div>
+      </div>
+      <div class="cv-block">
+        <div class="item-title" style="margin-bottom:8px;">Digital & Technology</div>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Word</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Adobe Photoshop</span>
+          <span class="tag">Adobe Illustrator</span>
+          <span class="tag">Web Design</span>
+          <span class="tag">Video Editing</span>
+          <span class="tag">Basic Coding</span>
+        </div>
+      </div>
+      <div class="cv-block">
+        <div class="item-title" style="margin-bottom:8px;">Soft Skills</div>
+        <div class="skill-tags">
+          <span class="tag">Detail-Oriented</span>
+          <span class="tag">Team Player</span>
+          <span class="tag">Fast Learner</span>
+          <span class="tag">Deadline-Driven</span>
+          <span class="tag">Client Communication</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Initiative</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">Academic Projects</h3>
+      <div class="cv-block">
+        <div class="date">Year 3 - 2024/25</div>
+        <div class="item-title">Draped Cowl-Neck Dress</div>
+        <p>Designed and constructed a two-tone draped dress featuring a sculptural cowl-neck overlay in khaki over a lavender slip dress with asymmetric hem. Full pattern drafted, toile created, and final garment constructed in mixed woven fabrics.</p>
+      </div>
+      <div class="cv-block">
+        <div class="date">Year 3 - 2024/25</div>
+        <div class="item-title">Co-ordinated Two-Piece Set</div>
+        <p>Developed a khaki crop top with purple drape overlay and a matching A-line maxi skirt with ribbon side-tie details. All pattern pieces drafted from scratch to final construction.</p>
+      </div>
+      <div class="cv-block">
+        <div class="date">Year 3 - 2024/25</div>
+        <div class="item-title">Full Pattern Block Development</div>
+        <p>Drafted a complete industry-standard pattern set - bodice front/back, A-line skirt, trouser block, and collar - with full grain lines, notches, seam allowances, and cut markings.</p>
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">Languages</h3>
+      <div class="cv-block">
+        <div class="skill-tags">
+          <span class="tag">English - Fluent</span>
+          <span class="tag">Swahili - Native</span>
+          <span class="tag">French</span>
+          <span class="tag">Spanish</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 style="margin-top:24px;">References</h3>
+      <div class="cv-block">
+        <p>Available on request from the University of Nairobi, Department of Fashion Design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COVER LETTER -->
+<section id="cover">
+  <h2>Cover Letter</h2>
+  <div class="letter-box">
+    <div class="date-line">May 2025</div>
+
+    <p><strong>To the Hiring Manager,</strong></p>
+
+    <p>I am writing to express my sincere interest in a Fashion/wardrobe stylist position within your organisation. I am currently a fourth-year Bachelor of Arts student in Fashion Design at the University of Nairobi, and I am seeking an opportunity to apply my academic knowledge in a professional fashion environment.</p>
+
+    <p>Over the past three years, I have developed a strong foundation in garment construction, pattern drafting, draping, and design development. My academic work has involved creating garments from concept to completion - from initial mood boards and fashion illustrations through to pattern making, toile fitting, and final garment construction. I am comfortable working across womenswear silhouettes and have a particular interest in structural draping and creative pattern cutting.</p>
+
+    <p>I am a detail-oriented, self-motivated individual who thrives in hands-on environments. I am eager to learn from experienced professionals, contribute meaningfully to your team, and gain real-world insight into the fashion industry. I bring energy, dedication, and a genuine passion for fashion that I am ready to invest fully in this opportunity.</p>
+
+    <p>I believe that an attachment with your organisation will be a transformative step in my development as a fashion designer. I am available to start at your earliest convenience and am flexible with scheduling. I would welcome the chance to discuss how I can add value to your team.</p>
+
+    <p>Thank you sincerely for considering my application. I look forward to hearing from you.</p>
+
+    <div class="sign">
+      <p>Yours sincerely,</p>
+      <div class="sign-name">Teddy Munyeti</div>
+      <p style="font-size:13px; color:var(--mid); margin-top:6px;">
+        +254 115 418 415 &nbsp;|&nbsp; tkavoi6@gmail.com<br>
+        University of Nairobi - Fashion Design, Year 4
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <p class="portfolio-intro">
+    A selection of academic work demonstrating garment construction, pattern drafting, and design development across womenswear silhouettes.
+  </p>
+
+  <!-- PROJECT 1 -->
+  <div class="project-block">
+    <div class="project-label">Project 01 - Year 3</div>
+    <div class="project-title">Draped Cowl-Neck Dress</div>
+    <p class="project-desc">
+      A two-tone draped womenswear dress. The khaki outer layer forms a sculptural cowl neck that drapes across the body, layered over a lavender slip dress with an asymmetric hemline. Full pattern drafted, toile made, and constructed in mixed woven fabrics.
+    </p>
+    <div class="skill-tags" style="margin-bottom:16px;">
+      <span class="tag">Draping</span>
+      <span class="tag">Pattern Drafting</span>
+      <span class="tag">Mixed Fabrics</span>
+      <span class="tag">Asymmetric Hem</span>
+    </div>
+    <div class="image-grid two">
+      <div>
+        <img src="1778574195208_image.png" alt="Draped cowl-neck dress front view" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+        <div class="img-caption">Front view - cowl neck detail</div>
+      </div>
+      <div>
+        <img src="1778574185509_image.png" alt="Draped cowl-neck dress back view" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+        <div class="img-caption">Back view - asymmetric hem</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project-block">
+    <div class="project-label">Project 02 - Year 3</div>
+    <div class="project-title">Khaki & Lavender Two-Piece Set</div>
+    <p class="project-desc">
+      A co-ordinated womenswear set comprising a structured khaki crop top with purple drape overlay and a floor-length A-line maxi skirt with ribbon side-tie details. Designed for a contemporary, editorial aesthetic.
+    </p>
+    <div class="skill-tags" style="margin-bottom:16px;">
+      <span class="tag">Garment Construction</span>
+      <span class="tag">Co-ordinates</span>
+      <span class="tag">A-line Skirt</span>
+      <span class="tag">Side-tie Detail</span>
+    </div>
+    <div class="image-grid one">
+      <img src="1778574185509_image.png" class="landscape" alt="Two-piece set laid flat" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+      <div class="img-caption">Khaki set with lavender drape overlay</div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project-block">
+    <div class="project-label">Project 03 - Year 3</div>
+    <div class="project-title">Full Pattern Block Development</div>
+    <p class="project-desc">
+      A comprehensive set of pattern pieces drafted for a womenswear collection - including bodice front and back, A-line skirt, trouser block, and collar. All pieces labelled with grain lines, notches, seam allowances, and cut directions to industry standard.
+    </p>
+    <div class="skill-tags" style="margin-bottom:16px;">
+      <span class="tag">Pattern Drafting</span>
+      <span class="tag">Grading</span>
+      <span class="tag">Industry Notation</span>
+      <span class="tag">Trouser Block</span>
+    </div>
+    <div class="image-grid one">
+      <img src="1778574175898_image.png" class="landscape" alt="Pattern blocks laid out flat" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+      <div class="img-caption">Full pattern set - bodice, skirt, trouser block</div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="project-block">
+    <div class="project-label">Process Work</div>
+    <div class="project-title">Construction Process & Toiles</div>
+    <p class="project-desc">
+      Documentation of the construction process - from initial toile development through to fabric cutting and assembly. Demonstrates methodical approach to garment building and pattern accuracy.
+    </p>
+    <div class="image-grid three">
+      <div>
+        <img src="1778574380656_image.png" alt="Toile and pattern pieces" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+        <div class="img-caption">Bodice toile development</div>
+      </div>
+      <div>
+        <img src="1778574387450_image.png" alt="Pattern cutting process" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+        <div class="img-caption">Pattern cutting process</div>
+      </div>
+      <div>
+        <img src="1778574395168_image.png" alt="Fabric and pattern pieces" onerror="this.style.background='#e8e4dd';this.alt='Image loading...'">
+        <div class="img-caption">Fabric preparation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300;">Teddy Munyeti</div>
+    <div style="font-size:13px; color:var(--mid);">
+      tkavoi6@gmail.com &nbsp;·&nbsp; +254 115 418 415 &nbsp;·&nbsp; University of Nairobi
+    </div>
+  </div>
+</section>
+
+<!-- PRINT BUTTONS -->
+<div class="print-bar">
+  <button class="btn" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+</body>
+</html>
